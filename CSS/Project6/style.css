@@ -1,0 +1,32 @@
+.main{
+    list-style-image: url("smail.gif");
+    background-color: aqua;
+    font-size: 18px;
+}
+
+.square{
+    list-style-type: square;
+}
+
+.circle{
+    list-style-type: circle;
+}
+
+.disc{
+    list-style-type: disc;
+}
+
+a:link{
+    background-color: gray;
+}
+
+a:visited{
+    background-color: deeppink;
+}
+
+a:hover{
+    color: blueviolet;
+    font-size: 36px;
+    text-decoration: none;
+    background-color: blanchedalmond;
+}

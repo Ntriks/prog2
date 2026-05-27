@@ -1,0 +1,27 @@
+use MobileGame
+
+select * from Heroes
+select * from Heroes where Level > 12 and Price > (select avg(Price) from Heroes)
+
+
+use Bookshop
+
+select Publication_year, avg(Price) as AVG_Price from Books
+group by Publication_year having avg(Price) > max(Price)
+
+select FirstName, left(LastName, 1) as LastName,
+(select Address_branch from Branchers where Employers.Id_branch = Branchers.Id_branch) as Adress_branch,
+(select Name_branch from Branchers where Employers.Id_branch = Branchers.Id_branch) as Name_branch from Employers
+
+
+
+
+
+use MobileGame
+
+alter table Heroes
+add foreign key (Id_hero) references Users (Id_hero) on delete set null
+
+
+update Users
+set Name_ = (select Name from Heroes where Users.Id_hero = Heroes.Id_hero) from Heroes

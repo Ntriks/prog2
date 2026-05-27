@@ -1,0 +1,107 @@
+1.
+use MobileGame
+
+declare @a int
+set @a = (select Count(*) from Heroes join Users on Heroes.Id_hero = Users.Id_hero) 
+
+if @a > 0
+	select * from Heroes join Users on Heroes.Id_hero = Users.Id_hero
+else
+	print 'NOT FOUND'
+
+2.
+use MobileGame
+
+declare @a float
+set @a = (select Count(*) from Heroes where Level > 10) 
+
+if @a > ((select Count(*) from Heroes) - @a)
+	Update Heroes set Price -= Price * 0.2 where Level > 10
+
+3.
+use Bookshop
+
+declare @a int
+declare @b int
+declare @c int
+declare @d int
+declare @Q int
+
+set @a = (select Count(*) from Books where Publication_year between 1700 and 1799)
+set @b = (select Count(*) from Books where Publication_year between 1800 and 1899)
+set @c = (select Count(*) from Books where Publication_year between 1900 and 1999)
+set @d = (select Count(*) from Books where Publication_year between 2000 and 2025)
+
+if @a > @b set @Q = @a
+else if @b > @c set @Q = @b
+else if @c > @d set @Q = @c
+else set @Q = @d
+
+if @Q = @a print('18')
+if @Q = @b print('19')
+if @Q = @c print('20')
+if @Q = @d print('21')
+
+4.
+use School
+
+declare @a int
+declare @b int
+declare @c int
+declare @d int
+declare @e int
+declare @f int
+declare @g int
+
+set @a = (select Count(*) from Students where Mark = 5)
+set @b = (select Count(*) from Students where Mark = 4)
+set @c = (select Count(*) from Students where Mark = 3)
+set @d = (select Count(*) from Students where Mark = 2)
+
+if @a > 0 select FullName from Students where Mark = 5
+else if @b > 0 select FullName from Students where Mark = 4
+else if @b > 0 select FullName from Students where Mark = 3
+else if @b > 0 select FullName from Students where Mark = 2
+
+5.
+use School
+
+declare @a int
+declare @b int
+declare @c int
+declare @d int
+declare @e int
+
+set @a = (select Count(*) from Educational_Literature where FullName = 'Math' and Autor = 'Ivanov Alexander Alexandrovich')
+set @b = (select Count(*) from Educational_Literature where Autor = 'gfh')
+set @c = (select Count(*) from Educational_Literature where Autor = 'rty')
+set @d = (select Count(*) from Educational_Literature where Autor = 'qwe')
+
+if @a > 0 select * from Educational_Literature where FullName = 'Math' and Autor = 'Ivanov Alexander Alexandrovich'
+else if @b > @c and @b > @d select * from Educational_Literature where Autor = 'gfh'
+else if @c > @d and @c > @b select * from Educational_Literature where Autor = 'rty'
+else if @d > @b and @e = @c select * from Educational_Literature where Autor = 'qwe'
+else if @b = @c and @c = @d select * from Educational_Literature
+else if @b = @c select * from Educational_Literature where Autor = 'gfh' and Autor = 'rty'
+else if @c = @d select * from Educational_Literature where Autor = 'qwe' and Autor = 'rty'
+else if @b = @d select * from Educational_Literature where Autor = 'gfh' and Autor = 'qwe'
+
+6.
+use School
+
+declare @a int
+declare @b int
+declare @c int
+declare @d int
+declare @e int
+
+set @a = 28000
+set @b = (select Salary from Teachers where Id = 1)
+set @c = (select Salary from Teachers where Id = 2)
+set @d = (select Salary from Teachers where Id = 3)
+set @e = (select Salary from Teachers where Id = 4)
+
+if @b < 28000 update Teachers set Salary = 28000 where Id = 1
+if @c < 28000 update Teachers set Salary = 28000 where Id = 2
+if @d < 28000 update Teachers set Salary = 28000 where Id = 3
+if @e < 28000 update Teachers set Salary = 28000 where Id = 4

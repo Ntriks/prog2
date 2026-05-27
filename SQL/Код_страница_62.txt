@@ -1,0 +1,24 @@
+1.
+use MobileGame
+
+begin try
+	insert Users values
+	('gfh', 6, 'sjee5456', 17, 'M')
+
+end try
+begin catch
+	select ERROR_NUMBER(), ERROR_MESSAGE()
+end catch
+
+2.
+use Bookshop
+
+begin try
+	delete Branchers where Id_branch = (select max(Id_branch) from Branchers)
+	delete Employers where Id_branch = (select max(Id_branch) from Branchers)
+	delete Books where Id_branch = (select max(Id_branch) from Branchers)
+
+end try
+begin catch
+	select ERROR_NUMBER(), ERROR_MESSAGE()
+end catch

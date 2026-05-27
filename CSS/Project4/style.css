@@ -1,0 +1,83 @@
+body{
+    background-color: yellow;
+}
+
+.textCSS{
+    text-align: center;
+}
+
+.align{
+    color: green;
+}
+
+.example{
+    font-weight: bold;
+}
+
+.example1{
+    text-align: center;
+}
+
+.left{
+    text-align: left;
+}
+
+.right{
+    text-align: right;
+}
+
+.center{
+    text-align: center;
+}
+
+.justify{
+    text-align: justify;
+}
+
+.underline{
+    text-decoration: underline;
+}
+
+.overline{
+    text-decoration: overline;
+}
+
+.line-through{
+    text-decoration: line-through;
+}
+
+.example2{
+    text-decoration: underline;
+}
+
+.example3{
+    text-indent: 15px;
+}
+
+.indent20px{
+    text-indent: 20px;
+}
+
+.capitalize{
+    text-transform: capitalize;
+}
+
+.uppercase{
+    text-transform: uppercase;
+}
+
+.lowercase{
+    text-transform: lowercase;
+}
+
+.example4{
+    text-transform: lowercase;
+}
+
+.LS10px{
+    letter-spacing: 10px;
+}
+
+.WS50px{
+    word-spacing: 50px;
+}

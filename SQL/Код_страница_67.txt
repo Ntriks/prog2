@@ -1,0 +1,108 @@
+1.
+use Bookshop
+
+--ТРИГГЕР
+go
+create trigger xhgn on Books
+after update as
+begin
+
+	select * from inserted
+
+end
+
+
+--ПРОВЕРКА
+update Books
+set Publication_year = '1870' where Id_Book = 49
+
+2.
+use Bookshop
+
+go
+create trigger hghjknbv on Employers
+after delete as
+begin
+
+	declare @a int
+	declare @b varchar(20)
+	declare @c varchar(20)
+	declare @d int
+	declare @f int
+	declare @g money
+
+	set @a = (select Id_branch from deleted)
+	set @b = (select FirstName from deleted)
+	set @c = (select LastName from deleted)
+	set @d = (select Age from deleted)
+	set @f = (select Expierence from deleted)
+	set @g = (select Salary from deleted)
+
+	insert Archive values (@a, @b, @c, @d, @f, @g)
+
+end
+
+delete Employers where Id_branch = 3
+
+3.
+use MobileGame
+
+go
+alter trigger hfcrs on Heroes
+after update as
+begin
+
+	select Nickname from Users where Id_hero = (select Id_hero from inserted)
+
+end
+
+update Heroes 
+	set	Level -= 1 where Id_hero = 16
+
+4.
+use MobileGame
+
+go
+alter trigger gxjrtj on Heroes
+after insert as
+begin
+
+	declare @count int
+	set @count = (select count(*) from inserted)
+	print @count
+
+end
+
+insert Heroes values
+('P', 'p', 29, 550)
+
+5.
+use MobileGame
+
+go
+alter trigger ahethe on Users
+after update as
+begin
+	select * from inserted
+
+	declare @i int
+	declare @a int
+	declare @price int
+
+	set @i = 2
+	set @price = 0
+
+	set @a = (select max(Id_hero) from Users) + 1
+
+	while @i < @a
+	begin
+		if (select Price from Heroes where Id_hero = @i) != 0
+			set @price += (select Price from Heroes where Id_hero = @i)
+		set @i += 1
+	end
+	print @price
+
+end
+
+update Users
+	set Id_hero += 2 where Nickname = 'dgrrthh'

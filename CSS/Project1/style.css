@@ -1,0 +1,13 @@
+body{
+    background-color: yellow;
+    background-image: url("https://i.pinimg.com/280x280_RS/14/42/0e/14420e2c9f198730d465cd7dd99fad9d.jpg");
+    position: left;
+    background-repeat: repeat-y;
+}   
+h1{
+    color: red;
+    background-color: blue;
+}
+p{
+    color: green;
+}

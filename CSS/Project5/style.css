@@ -1,0 +1,79 @@
+h1{
+    text-align: center;
+}
+
+h2{
+    color: green;
+}
+
+ul{
+    font-weight: bold;
+}
+
+h3{
+    color: blue;
+}
+
+.bw3px{
+    border-width: 3px;
+}
+
+.bcr{
+    border-color: red;
+}
+
+.solid{
+    border-style: solid;
+    border-color: yellow;
+}
+
+.dotted{
+    border-style: dotted;
+    border-color: yellow;
+}
+
+.dashed{
+    border-style: dashed;
+    border-color: yellow;
+}
+
+.double{
+    border-style: double;
+    border-color: yellow;
+}
+
+.groove{
+    border-style: groove;
+    border-color: yellow;
+}
+
+.ridge{
+    border-style: ridge;
+    border-color: yellow;
+}
+
+.inset{
+    border-style: inset;
+    border-color: yellow;
+}
+
+.outset{
+    border-style: outset;
+    border-color: yellow;
+}
+
+.example{
+    border-top-style: double;
+    border-top-color: green;
+
+    border-bottom-style: outset;
+    border-bottom-color: red;
+
+    border-right-style: dashed;
+    border-right-color: blue;
+    border-right-width: 5px;
+
+    border-left-style: dotted;
+    border-left-color: red;
+    border-left-width: 3px;
+}

@@ -1,0 +1,10 @@
+use MobileGame
+
+select * from Users 
+cross join Heroes where Users.Id_hero = Heroes.Id_hero
+
+select * from Stats 
+join Heroes on Stats.Id_hero = Heroes.Id_hero where Heroes.Description != '' order by Price 
+
+select top 5 * from Stats 
+join Users on Stats.Id_Hero = Users.Id_hero order by Strength desc

@@ -1,0 +1,50 @@
+.block {
+    width: 65%;
+    height: 56px;
+    background-color: blueviolet;
+    border: 1px solid brown;
+    padding: 0px;
+    margin: 0px;
+}
+
+.block2 {
+    width: 65%;
+    height: 56px;
+    background-color: blanchedalmond;
+    border: 1px solid black;
+    margin-left: 200px;
+}
+
+p {
+    margin: 1px;
+}
+
+.text {
+    font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+    float: left;
+    font-size: medium;
+    color: chocolate;
+    background-color: coral;
+    font-weight: normal;
+}
+
+.text:hover{
+    color:black;
+    background-color: blue;
+    font-size: 20px;
+}
+
+.text2 {
+    font-family: verdana;
+    float: right;
+    font-size: medium;
+    color:darkslategray;
+    background-color: coral;
+    font-weight: normal;
+}
+
+.text2:hover{
+    color:black;
+    background-color: blue;
+    font-size: 20px;
+}

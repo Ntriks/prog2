@@ -1,0 +1,85 @@
+1-5.
+
+use YourАpartment
+
+select count(*) as Rooms from Sale group by Rooms
+
+select * from Customers order by FullName
+
+select avg(Price) as 'average price' from Rent where Rooms = 2 
+
+declare @i int
+declare @count_rent int
+declare @count_sale int
+set @i = 1
+set @count_rent = 0
+set @count_sale = 0
+
+while @i < (select max(Id) from Rent) + 1
+begin
+
+	if (select Id from Rent where Id = @i) = @i set @count_rent += 1
+	set @i += 1
+
+end
+set @i = 1
+while @i < (select max(Id) from Sale) + 1
+begin
+
+	if (select Id from Sale where Id = @i) = @i set @count_sale += 1
+	set @i += 1
+
+end
+
+select @count_rent as 'rent count'
+select @count_sale as 'sale count'
+
+6.
+use YourАpartment
+
+declare @rc int
+declare @min_p money
+declare @max_p money
+
+set @rc = 3
+set @min_p = 15000000
+set @max_p = 45000000
+
+go
+alter procedure Sl(@rc int, @min_p int, @max_p money) as
+begin
+
+	
+	select * from Sale where Rooms = @rc and Price >= @min_p and Price <= @max_p
+
+end
+
+execute Sl @rc, @min_p, @max_p
+
+7.
+use YourАpartment
+
+go
+alter trigger ghcumrd on Sale
+after delete as
+begin
+
+	declare @i int
+	declare @a int
+	declare @price int
+
+	set @i = 1
+	set @price = 0
+
+	set @a = (select max(Id) from Sale) + 1
+
+	while @i < @a
+	begin
+		set @price += (select Price from Sale where Id = @i)
+		set @i += 1
+	end
+	print @price
+
+end
+
+delete Sale where Id = 5

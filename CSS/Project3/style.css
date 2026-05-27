@@ -1,0 +1,41 @@
+body{
+    background-color: yellow;
+    background-image: url("smail.gif");
+    position: top left;
+    background-repeat: repeat-x;
+}
+
+h1{
+    font-size: 24;
+}
+
+h2{
+    font-family: Arial;
+}
+
+.properties1{
+    color: green;
+}
+
+.ff{
+    font-family: verdana, arial, sans-serif;
+}
+
+.italic{
+    font-style: italic;
+}
+
+.oblique{
+    font-style: oblique;
+}
+.small-caps{
+    font-variant: small-caps;
+}
+
+.bold{
+    font-weight: bold;
+}
+
+.size54{
+    font-size: 54;
+}

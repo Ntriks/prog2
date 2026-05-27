@@ -1,0 +1,16 @@
+h1{
+    font-style: italic;
+    text-transform: uppercase;
+}
+p b{
+    color: red;
+    font-weight: bold;
+    font-size: 24;
+}
+.theThird{
+    font-family: Arial;
+    color: blue;
+    font-size: 10;
+    background-color: black;
+    font-style: oblique;
+}

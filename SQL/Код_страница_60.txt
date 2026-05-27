@@ -1,0 +1,94 @@
+1.
+use MobileGame
+
+declare @a int
+declare @b int
+declare @i int
+
+set @i = 1
+
+while @i < (select max(Id_Hero) from Stats) + 1
+begin
+
+	set @a = 0
+	set @b = 0
+
+	if (select Id_Hero from Stats where Id_Hero = @i) % 2 = 0 begin
+		set @a = (select Strength from Stats where Id_Hero = @i) * 0.4 
+		update Stats
+		set Strength += (select Strength from Stats where Id_Hero = @i) + @a where Stats.Id_Hero = @i
+		end
+		
+	else begin 
+		set @b = (select RechargeTime from Stats where Id_Hero = @i) * 0.5
+		update Stats
+		set RechargeTime += (select RechargeTime from Stats where Id_Hero = @i) + @b where Stats.Id_Hero = @i
+		end
+
+	set @i += 1
+end
+
+2.
+use Bookshop
+
+declare @a int
+declare @i int
+
+set @i = 1
+
+while @i < (select max(Id_Book) from Books)
+begin
+
+	if (select Id_Book from Books where Id_Book = @i) % 3 = 0 begin
+		update Books
+		set Quantity += (select Quantity from Books where Id_Book = @i) *0.15 where Books.Id_Book = @i
+		end
+
+	set @i += 1
+end
+select * from Books where Id_Book % 3 = 0
+
+3.
+use Bookshop
+
+declare @a int
+declare @q int
+
+set @a = 1
+set @q = 1
+
+
+while @a < 10
+begin
+	set @q *= @a
+	set @a += 1
+end
+print(@q)
+
+delete Books where Id_Book > 43 + 9
+
+4.
+use School
+
+declare @a int
+declare @i int
+
+set @a = 0
+set @i = 1
+
+
+while @i < (select max(Id) from Students) + 2
+begin
+	
+	if (select FullName from Students where Id = @i) = 'Ivan' begin
+		print 'Hi, Ivan'
+		set @a += 1
+		end
+
+	if (select max(Id) from Students) < @i
+		if @a = 0
+			print 'Not found'
+
+	set @i += 1
+
+end

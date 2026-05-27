@@ -1,0 +1,155 @@
+.first{
+    border: 1px black solid;
+    padding-bottom: 20px;
+    margin-bottom: 20px;
+    width: 80%;
+}
+
+.second{
+    border: 1px black solid;
+    padding-bottom: 20px;
+    margin-bottom: 20px;
+    width: 80%;
+}
+
+.third{
+    border: 1px black solid;
+    padding-bottom: 20px;
+    margin-bottom: 20px;
+    width: 80%;
+}
+
+.forth{
+    border: 1px black solid;
+    padding-bottom: 20px;
+    margin-bottom: 20px;
+    width: 80%;
+}
+
+.fifth{
+    border: 1px black solid;
+    padding-bottom: 20px;
+    margin-bottom: 20px;
+    width: 80%;
+}
+
+.sixth{
+    border: 1px black solid;
+    padding-bottom: 20px;
+    margin-bottom: 20px;
+    width: 80%;
+}
+
+
+.first .block1{
+    margin-top: 5px;
+    margin-left: 5px;
+    float: left;
+    padding-right: 20px;
+    padding-bottom: 20px;
+    border: 1px red solid;
+}
+
+.first .block2{
+    margin-top: 5px;
+}
+
+.second .block1{
+    margin-right: 5px;
+    margin-top: 5px;
+    float: right;
+    padding-bottom: 20px;
+    padding-right: 20px;
+    border: 1px red solid;
+}
+
+.second .block2{
+    margin-top: 5px;
+}
+
+.third .block1{
+    margin-top: 5px;
+    margin-left: 5px;
+    float: left;
+    padding-right: 20px;
+    padding-bottom: 20px;
+    border: 1px red solid;
+}
+
+.third .block2{
+    margin-top: 5px;
+    float: left;
+}
+
+.third .block3{
+    margin-right: 5px;
+    margin-top: 5px;
+    float: right;
+    padding-bottom: 20px;
+    padding-right: 20px;
+    border: 1px red solid;
+}
+
+.forth .block1{
+    margin-top: 5px;
+    margin-left: 5px;
+    float: left;
+    padding-right: 20px;
+    padding-bottom: 20px;
+    border: 1px red solid;
+}
+
+.forth .block2{
+    margin-top: 5px;
+    float: left;
+    padding-right: 20px;
+    padding-bottom: 20px;
+    border: 1px red solid;
+}
+
+.forth .block3{
+    margin-top: 5px;
+    float: left;
+}
+
+.fifth .block1{
+    margin-top: 5px;
+    float: right;
+    padding-right: 20px;
+    padding-bottom: 20px;
+    border: 1px red solid;
+}
+
+.fifth .block2{
+    margin-top: 5px;
+    float: right;
+    padding-right: 20px;
+    padding-bottom: 20px;
+    border: 1px red solid;
+}
+
+.fifth .block3{
+    float: left;
+    margin-top: 5px;
+}
+
+.sixth .block1{
+    margin-top: 5px;
+    float: right;
+    padding-right: 20px;
+    padding-bottom: 20px;
+    border: 1px red solid;
+    
+}
+
+.sixth .block2{
+    float: right;
+    padding-right: 20px;
+    padding-bottom: 20px;
+    border: 1px red solid;
+    clear: right;
+}
+
+.sixth .block3{
+    margin-top: 5px;
+}

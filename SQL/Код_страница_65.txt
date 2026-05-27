@@ -1,0 +1,219 @@
+1.
+use Bookshop
+
+go
+alter procedure zc (@h nvarchar(30)) as 
+begin
+	print('grjtwet')
+	if(select Quantity from Books where Title = @h) -1 > 0 begin
+		print('grjtwet')
+		update Books
+		set Quantity -= 1 where Title = @h end
+	else
+		select ERROR_MESSAGE() as ERROR
+
+end 
+
+--нужно стереть верхний код, потом написать нижний, иначе будет ошибка!!!
+
+declare @m nvarchar(30)
+set @m = 'yuhjk'
+execute zc @m
+
+drop procedure zc
+
+2.
+use Bookshop
+
+go
+create procedure ghtyjfdcvbkj as 
+begin
+	
+	select Expierence, avg(Salary) as AverageSalary from Employers group by Expierence
+
+end 
+
+execute ghtyjfdcvbkj
+3.
+use Bookshop
+
+go
+alter procedure stkw4 as 
+begin
+	
+	select top 5 * from Books order by Id_Book desc
+	select top 5 * from Branchers order by Id_branch desc
+	select top 5 * from Employers order by Id_branch desc
+
+end 
+
+execute stkw4
+
+4. ГОВНО НИЧЕ НЕ РАБОТАЕТ СОБАКА ДЕЛАЛА ЭТУ СУБД
+
+
+5.
+go
+create procedure sfgrsgryjry(@a varchar(200)) as 
+begin
+	
+	select * from Heroes where Name = @a
+	delete Heroes where Name = @a
+
+end 
+
+declare @a varchar(200)
+set @a = (select Name from Heroes where Id_hero = 17)
+execute sfgrsgryjry @a
+print @a
+
+6.
+go
+alter procedure dfsytjwesr as 
+begin
+	
+	select top 5 * from Heroes order by Name
+
+end 
+
+execute dfsytjwesr
+
+7.
+use MobileGame
+
+go
+alter procedure adsfyrew(@idToDelete int) as
+begin
+
+	declare @a varchar(20)
+	declare @b int
+	declare @c varchar(20)
+	declare @d int
+	declare @f varchar(20)
+	declare @h varchar(20)
+
+	set @a = (select Nickname from Users where Id = @idToDelete)
+	set @b = (select Login_ from Users where Id = @idToDelete)
+	set @c = (select Password_ from Users where Id = @idToDelete)
+	set @d = (select Id_hero from Users where Id = @idToDelete)
+	set @f = (select Name_ from Users where Id = @idToDelete)
+	set @h = (select getdate())
+
+
+	insert usersArchive values (@a, @b, @c, @d, @f, @h)
+
+	delete Users where Id = @idToDelete
+end
+
+declare @idToDelete int
+set @idToDelete = 19
+execute adsfyrew @idToDelete
+
+8.
+use MobileGame
+
+go
+alter procedure sgdatyudgvbh(@Nickname_ nvarchar(50), @Login_ int, @Password_ nvarchar(50)) as
+begin
+
+	declare @a varchar(20)
+	declare @b int
+	declare @c varchar(20)
+	declare @d int
+	declare @f varchar(20)
+
+	set @a = (select Nickname from usersArchive where Nickname = @Nickname_ and Login_ = @Login_ and Password_ = @Password_)
+	set @b = (select Login_ from usersArchive where Nickname = @Nickname_ and Login_ = @Login_ and Password_ = @Password_)
+	set @c = (select Password_ from usersArchive where Nickname = @Nickname_ and Login_ = @Login_ and Password_ = @Password_)
+	set @d = (select Id_hero from usersArchive where Nickname = @Nickname_ and Login_ = @Login_ and Password_ = @Password_)
+	set @f = (select Name_ from usersArchive where Nickname = @Nickname_ and Login_ = @Login_ and Password_ = @Password_)
+
+
+	insert Users values (@a, @b, @c, @d, @f)
+	
+	delete usersArchive where Nickname = @Nickname_ and Login_ = @Login_ and Password_ = @Password_
+end
+
+declare @Nickname_ nvarchar(50)
+declare @Login_ int
+declare @Password_ nvarchar(50)
+
+set @Nickname_ = 'gfh'
+set @Login_ = 6
+set @Password_ = 'sjee5456'
+
+execute sgdatyudgvbh @Nickname_, @Login_, @Password_
+
+9.
+use MobileGame
+
+go
+alter procedure isdrfg(@Nickname_ nvarchar(50), @Login_ int, @Password_ nvarchar(50), @Id_hero int, @Name_ nvarchar(50)) as
+begin try
+
+	declare @a varchar(20)
+	declare @b int
+	declare @c varchar(20)
+	declare @d int
+	declare @f varchar(20)
+
+	set @a = @Nickname_
+	set @b = @Login_
+	set @c = @Password_
+	set @d = @Id_hero
+	set @f = @Name_
+
+
+	insert Users values (@a, @b, @c, NULL, @f)
+	
+	
+end try
+
+begin catch
+
+	print('ERROR!')
+
+end catch
+
+declare @Nickname_ nvarchar(50)
+declare @Login_ int
+declare @Password_ nvarchar(50)
+declare @Id_hero int
+declare @Name_ nvarchar(50)
+
+set @Nickname_ = 'kpo'
+set @Login_ = 68
+set @Password_ = 'fykedjgkg'
+set @Id_hero = 17
+set @Name_  = 'O'
+
+execute isdrfg @Nickname_, @Login_, @Password_, @Id_hero, @Name_
+
+10.
+use School
+
+declare @d int
+
+go
+alter procedure fdjkhhgbiyfsh as
+begin
+
+	declare @i int
+	declare @d int
+	set @i = 1
+	set @d = 0
+
+	while @i < (select count(*) from Students) + 1
+	begin
+		print(@i)
+		set @d += (select Mark from Students where Id_Students = @i)
+		print(@d)
+		set @i += 1
+	end
+	set @d /= (@i - 1)
+	print(@d)
+end
+
+
+execute fdjkhhgbiyfsh
+print(@d)

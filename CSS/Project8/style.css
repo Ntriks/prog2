@@ -1,0 +1,51 @@
+body {
+    margin: 0px;
+    padding: 0px;
+}
+
+.hat{
+    background-color: brown;
+    height: 15%;
+}
+
+.reg{
+    position: relative;
+    border-color: white;
+    border-style: solid;
+    border-radius: 1px;
+    width: 20%;
+    height: 52%;
+    background-color: lightgreen;
+    text-align: center;
+    color: white;
+    font-size: 30px;
+    left: 78%;
+}
+
+.menu{
+    background-color: antiquewhite;
+    height: 80%;
+    width: 20%;
+    float: left;
+}
+
+.content{
+    height: 80%;
+    width: 80%;
+    background-color: antiquewhite;
+    padding-left: 20%;
+}
+
+.news{
+    background-color: yellow;
+    height: 74%;
+    width: 20%;
+    position: relative;
+    left: 78%;
+}
+
+.bottom{
+    background-color: brown;
+    height: 5%;
+    position: relative;
+}
